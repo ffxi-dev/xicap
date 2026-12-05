@@ -33,7 +33,7 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/vectors"
           build/tests/make_vectors "$RUNNER_TEMP/vectors"
-          pip install zstandard==0.25.0
+          pip install zstandard==0.26.0
           python tests/reference_reader.py "$RUNNER_TEMP/vectors"
 
   fuzz:
@@ -55,7 +55,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.15"
-      - run: pip install clang-tidy==23.1.4
+      - run: pip install clang-tidy==23.1.6
       - run: cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DXICAP_BUILD_TESTS=ON
       - run: git ls-files 'src/*.cpp' 'tests/*.cpp' ':!tests/fuzz' | xargs -P 4 -n 4 clang-tidy -p build --quiet
 
@@ -92,7 +92,7 @@ jobs:
       - uses: seanmiddleditch/gha-setup-ninja@v6
       - uses: mymindstorm/setup-emsdk@v16
         with:
-          version: "7.0.1"
+          version: "7.0.3"
       - working-directory: bindings/js
         run: npm ci && npm run build && npm test
 
@@ -103,7 +103,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.15"
-      - run: pip install zstandard==0.25.0
+      - run: pip install zstandard==0.26.0
       - run: python tests/reference_reader.py tests/vectors
       - run: python tests/reference_reader.py --example FORMAT.md
       # The manifest a release attaches (scripts/manifest.sh) still names a version and a format.
