@@ -79,9 +79,8 @@ struct Writer::State
 Writer::Writer(const std::filesystem::path& path, Metadata metadata, const FramePolicy policy, const Chat chat)
 : state_(std::make_unique<State>(checked(policy), chat))
 {
-    auto& s                   = *state_;
-    s.metadata                = std::move(metadata);
-    s.metadata.startTimestamp = 0;
+    auto& s    = *state_;
+    s.metadata = std::move(metadata);
     if (s.metadata.captureId == CaptureId{})
     {
         s.metadata.captureId = randomCaptureId();

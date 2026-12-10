@@ -55,6 +55,28 @@ TEST_CASE("an empty capture has a header, its blocks, and a trailer")
     CHECK(test::readAll(file).empty());
 }
 
+TEST_CASE("an empty capture keeps the startTimestamp it was given")
+{
+    const test::TempFile file;
+    auto                 m = test::metadata();
+    m.startTimestamp       = 1700000000000;
+    Writer(file, m).close();
+    const Reader r(file);
+    CHECK(r.complete());
+    CHECK(r.metadata() == m);
+}
+
+TEST_CASE("the first packet's timestamp replaces the startTimestamp a writer was given")
+{
+    const test::TempFile file;
+    auto                 m = test::metadata();
+    m.startTimestamp       = 1700000000000;
+    Writer w(file, m);
+    w.write(test::packet(2000, test::gamePacket(0x017, 8, 1)));
+    w.close();
+    CHECK(Reader(file).metadata().startTimestamp == 2000);
+}
+
 TEST_CASE("timestamps never go backwards")
 {
     const test::TempFile file;

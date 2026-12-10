@@ -54,6 +54,31 @@ TEST_CASE("transcode completes a cut-off capture")
     CHECK(Reader(dst).complete());
 }
 
+// A recorder killed between the header and its first frame leaves a header whose startTimestamp names a first
+// packet the file no longer holds. Its rewrite keeps that header.
+TEST_CASE("transcode keeps the header of a capture cut off before its first frame")
+{
+    const test::TempFile src;
+    const test::TempFile dst;
+    {
+        Writer w(src, test::metadata());
+        w.write(test::packet(1733791800000, test::gamePacket(0x017, 8, 1)));
+        w.close();
+    }
+
+    auto bytes = test::bytesOf(src);
+    bytes.resize(HEADER_SIZE);
+    test::save(src, bytes);
+    REQUIRE_FALSE(Reader(src).complete());
+    REQUIRE(Reader(src).metadata().startTimestamp == 1733791800000);
+    REQUIRE(test::readAll(src).empty());
+
+    transcode(src, dst);
+    CHECK(Reader(dst).metadata() == Reader(src).metadata());
+    CHECK(test::readAll(dst).empty());
+    CHECK(Reader(dst).complete());
+}
+
 TEST_CASE("transcode keeps blocks in their order")
 {
     const test::TempFile src;
