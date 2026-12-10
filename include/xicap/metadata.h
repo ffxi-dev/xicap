@@ -16,7 +16,7 @@ struct Metadata
 {
     CaptureId             captureId{}; // all zero: a writer picks a random one
     CaptureId             previousCaptureId{};
-    uint64_t              startTimestamp{}; // a writer takes it from the first packet
+    uint64_t              startTimestamp{}; // a writer takes it from the first packet; with no packet it keeps this value
     Origin                origin{ Origin::Live };
     ServerKind            serverKind{ ServerKind::Unknown };
     std::string           captureAgent;

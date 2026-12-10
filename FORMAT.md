@@ -62,7 +62,7 @@ A file without one is **cut off**: the recorder crashed, or is still recording.
 | 11 | 1 | `blockCount` | blocks after the header |
 | 12 | 16 | `captureId` | 16 random bytes |
 | 28 | 16 | `previousCaptureId` | the capture this one continues, or all zero |
-| 44 | 8 | `startTimestamp` | the first packet's timestamp; `0` if the capture holds no packet |
+| 44 | 8 | `startTimestamp` | the first packet's timestamp; with no packet, a fresh recording writes `0` and a rewrite keeps the source's value |
 | 52 | 32 | `captureAgent` | text: the program that wrote the capture, with its version |
 | 84 | 32 | `clientVersion` | text: the game client's build |
 | 116 | 4 | `contentId` | the character's POL id (`ffxi_id`) |
